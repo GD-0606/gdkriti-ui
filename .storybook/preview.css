@@ -1,0 +1,6 @@
+/* Storybook only: paint the canvas with the active theme so light/dark is visible. */
+body {
+  background-color: var(--gd-color-background);
+  color: var(--gd-color-foreground);
+  font-family: var(--gd-font-family-sans);
+}

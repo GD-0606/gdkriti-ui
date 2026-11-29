@@ -1,0 +1,15 @@
+{
+  // Type-checks everything (library, tests, stories, Storybook config). Emits nothing.
+  "extends": "@gdkriti/config/tsconfig/react-library.json",
+  "compilerOptions": {
+    "noEmit": true,
+    // Newer TypeScript (and VS Code's built-in one) turns this on by default.
+    // Set it here so the CLI and the editor report the same errors.
+    "noUncheckedSideEffectImports": true,
+    "types": ["node"]
+  },
+  // Root *.config.ts files are left out on purpose: the @gdkriti/config ESLint preset
+  // type-checks them with its own default project.
+  // TypeScript skips dot-folders in wildcards, so .storybook needs explicit patterns.
+  "include": ["src", ".storybook/*.ts", ".storybook/*.tsx"]
+}
