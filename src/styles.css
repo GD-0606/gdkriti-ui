@@ -1,0 +1,9 @@
+/*
+ * Compiled to dist/styles.css (`@gdkriti/ui/styles.css`).
+ * Preflight is off (see tailwind.config.ts), so `base` only adds Tailwind's internal
+ * --tw-* variables, not a global reset. Theme values come from @gdkriti/tokens/tokens.css,
+ * which the app imports once.
+ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

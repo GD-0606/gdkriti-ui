@@ -1,0 +1,7 @@
+allowBuilds:
+  esbuild: false
+minimumReleaseAgeExclude:
+  - '@gdkriti/config@0.1.0'
+  - '@gdkriti/tokens@0.1.0'
+# Don't auto-install optional peers: every dependency is explicit.
+autoInstallPeers: false

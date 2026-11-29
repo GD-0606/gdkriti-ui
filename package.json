@@ -1,0 +1,101 @@
+{
+  "name": "@gdkriti/ui",
+  "version": "0.1.0",
+  "description": "Accessible, enterprise-grade React components built with TypeScript and Tailwind. Headless hooks in @gdkriti/ui/core, styled components on top.",
+  "keywords": [
+    "react",
+    "component-library",
+    "typescript",
+    "tailwindcss",
+    "accessibility",
+    "headless-ui",
+    "gdkriti"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GD-0606/gdkriti-ui.git"
+  },
+  "homepage": "https://github.com/GD-0606/gdkriti-ui#readme",
+  "bugs": "https://github.com/GD-0606/gdkriti-ui/issues",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "default": "./dist/core/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@12.23.0",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "clean": "node -e \"for (const d of ['dist','storybook-static','coverage']) require('node:fs').rmSync(d,{recursive:true,force:true})\"",
+    "build": "pnpm clean && vite build && tsc -p tsconfig.build.json && pnpm build:css",
+    "build:css": "tailwindcss -i src/styles.css -o dist/styles.css --minify",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "check": "pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm test",
+    "changeset": "changeset",
+    "release": "pnpm build && changeset publish",
+    "prepublishOnly": "pnpm check"
+  },
+  "peerDependencies": {
+    "@gdkriti/tokens": "^0.1.0",
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.1.0",
+    "@gdkriti/config": "^0.1.0",
+    "@gdkriti/tokens": "^0.1.0",
+    "@storybook/addon-a11y": "^10.6.9",
+    "@storybook/addon-docs": "^10.6.9",
+    "@storybook/addon-themes": "^10.6.9",
+    "@storybook/react-vite": "^10.6.9",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.13",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "@vitest/coverage-v8": "^3.2.7",
+    "autoprefixer": "^10.7.1",
+    "axe-core": "^4.14.1",
+    "eslint": "^9.39.5",
+    "jsdom": "^31.0.1",
+    "postcss": "^8.5.34",
+    "prettier": "^3.10.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "storybook": "^10.6.9",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vitest": "^3.2.7"
+  }
+}
