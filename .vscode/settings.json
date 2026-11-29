@@ -3,5 +3,7 @@
   // VS Code merges this with its built-in trusted domains (schemastore etc.).
   "json.schemaDownload.trustedDomains": {
     "https://unpkg.com/": true
-  }
+  },
+  // Use the repo's TypeScript (same version as CI), not VS Code's built-in one.
+  "typescript.tsdk": "node_modules/typescript/lib"
 }
